@@ -13,7 +13,11 @@ and submits proof-of-work results.
 ## Quick Install
 
 ```bash
-pip install puzzle-worker-1.0.0-py3-none-any.whl
+# From GitHub (recommended)
+pip install git+https://github.com/the0rchid/scratch-off-worker.git
+
+# From .whl file
+pip install puzzle_worker-1.0.0-py3-none-any.whl
 ```
 
 Or install from source:
@@ -33,17 +37,17 @@ pip install .
 After installing, a `puzzle-worker` command is available:
 
 ```bash
-# Basic usage — connect to server and run indefinitely
-puzzle-worker --server http://YOUR-SERVER:9000 --bitcrack ./cuBitCrack.exe
+# Basic usage — connect to default server and run indefinitely
+puzzle-worker --bitcrack ./cuBitCrack.exe
 
 # Run a specific number of tickets
-puzzle-worker --server http://192.168.1.50:9000 --loops 10
+puzzle-worker --loops 10
 
-# Custom worker ID and puzzle number
-puzzle-worker --server http://10.0.0.5:9000 --puzzle 71 --worker-id my-gpu-rig
+# Custom server, worker ID and puzzle number
+puzzle-worker --server https://scratchoff.chaoscorestorm.com --puzzle 71 --worker-id my-gpu-rig
 
 # Or run as a Python module
-python -m puzzle_worker --server http://YOUR-SERVER:9000
+python -m puzzle_worker --bitcrack ./cuBitCrack.exe
 ```
 
 ### All Options
@@ -52,7 +56,7 @@ python -m puzzle_worker --server http://YOUR-SERVER:9000
 |------|---------|-------------|
 | `--server` | `https://scratchoff.chaoscorestorm.com` | Ticket server URL |
 | `--puzzle` | `71` | Puzzle number to work on |
-| `--bitcrack` | `cuBitCrack.exe` | Path to cuBitCrack executable |
+| `--bitcrack` | `cuBitCrack.exe` / `cuBitCrack` | Path to cuBitCrack executable (auto-detects OS) |
 | `--worker-id` | `<hostname>-<pid>` | Worker identifier |
 | `--loops` | `0` (infinite) | Number of tickets to process |
 | `--retry-delay` | `10` | Seconds to wait between retries on error |
@@ -96,3 +100,11 @@ puzzle-worker
 **CUDA errors**
 - Ensure NVIDIA drivers are installed: `nvidia-smi`
 - CUDA toolkit must match BitCrack's build version
+
+## Platform Support
+
+| Platform | Status | Notes |
+|----------|--------|-------|
+| **Windows** | Full | Default binary: `cuBitCrack.exe` |
+| **Linux** | Full | Default binary: `cuBitCrack` (NVIDIA GPU + CUDA drivers required) |
+| **macOS** | Partial | Apple dropped CUDA — use `clBitCrack` (OpenCL) via `--bitcrack clBitCrack` |
