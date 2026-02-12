@@ -50,7 +50,7 @@ python -m puzzle_worker --server http://YOUR-SERVER:9000
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--server` | `http://10.24.35.114:9000` | Ticket server URL |
+| `--server` | `https://scratchoff.chaoscorestorm.com` | Ticket server URL |
 | `--puzzle` | `71` | Puzzle number to work on |
 | `--bitcrack` | `cuBitCrack.exe` | Path to cuBitCrack executable |
 | `--worker-id` | `<hostname>-<pid>` | Worker identifier |

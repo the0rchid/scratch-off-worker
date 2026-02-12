@@ -22,7 +22,7 @@ import time
 import requests
 
 # ── Defaults (overridable via env vars) ──────────────────────────
-DEFAULT_SERVER = os.environ.get("PUZZLE_SERVER", "http://10.24.35.114:9000")
+DEFAULT_SERVER = os.environ.get("PUZZLE_SERVER", "https://scratchoff.chaoscorestorm.com")
 DEFAULT_PUZZLE = int(os.environ.get("PUZZLE_NUMBER", "71"))
 _BITCRACK_NAME = "cuBitCrack.exe" if sys.platform == "win32" else "cuBitCrack"
 DEFAULT_BITCRACK = os.environ.get("PUZZLE_BITCRACK", _BITCRACK_NAME)
@@ -167,7 +167,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 environment variables:
-  PUZZLE_SERVER    Server URL       (default: http://10.24.35.114:9000)
+  PUZZLE_SERVER    Server URL       (default: https://scratchoff.chaoscorestorm.com)
   PUZZLE_NUMBER    Puzzle number    (default: 71)
   PUZZLE_BITCRACK  BitCrack path    (default: cuBitCrack.exe)
 
